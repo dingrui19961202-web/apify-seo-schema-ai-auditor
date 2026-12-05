@@ -1,0 +1,32 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEO & AI Audit Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "statusCode",
+          "seoScore",
+          "title",
+          "jsonLdCount",
+          "responseTimeMs",
+          "issues"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "statusCode": { "label": "HTTP", "format": "number" },
+          "seoScore": { "label": "SEO Score", "format": "number" },
+          "title": { "label": "Page Title", "format": "text" },
+          "jsonLdCount": { "label": "JSON-LD", "format": "number" },
+          "responseTimeMs": { "label": "Latency (ms)", "format": "number" },
+          "issues": { "label": "Issues", "format": "array" }
+        }
+      }
+    }
+  }
+}

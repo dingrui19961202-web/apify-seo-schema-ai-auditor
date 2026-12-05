@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEO Schema & AI Crawler Audit Output",
+  "properties": {
+    "auditReport": {
+      "type": "string",
+      "title": "Audited URLs Report",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
