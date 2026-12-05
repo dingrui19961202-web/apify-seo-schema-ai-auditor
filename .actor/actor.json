@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "seo-schema-ai-crawler-auditor",
+  "title": "SEO Schema Markup, AI Crawler (GPTBot/ClaudeBot) & llms.txt Bulk Auditor",
+  "description": "Audit any list of URLs for JSON-LD structured data errors, OpenGraph/Twitter tags, technical SEO signals, robots.txt AI-bot permissions (GPTBot, ClaudeBot, PerplexityBot, Google-Extended), and llms.txt readiness.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

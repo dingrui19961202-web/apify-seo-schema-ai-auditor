@@ -1,0 +1,29 @@
+{
+  "title": "SEO Schema & AI Crawler Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target URLs to Audit",
+      "type": "array",
+      "description": "List of webpage URLs to audit for SEO metadata, JSON-LD schema markup, robots.txt AI crawler permissions, and llms.txt.",
+      "editor": "stringList",
+      "default": ["https://tablesnappro.xyz/", "https://example.com/"]
+    },
+    "checkAiBots": {
+      "title": "Check robots.txt AI Bot Access & llms.txt",
+      "type": "boolean",
+      "description": "Fetch robots.txt and /llms.txt per unique domain to report GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, and Google-Extended rules.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Requests",
+      "type": "integer",
+      "description": "Number of URLs audited concurrently (1-20).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "required": ["urls"]
+}
