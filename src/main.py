@@ -226,12 +226,14 @@ async def run_audit(inp: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 async def main() -> None:
-    if HAS_APIFY and os.environ.get("APIFY_IS_AT_HOME"):
+    if os.environ.get("APIFY_IS_AT_HOME") or os.environ.get("APIFY_TOKEN") or os.environ.get("APIFY_DEFAULT_DATASET_ID"):
+        from apify import Actor  # fail loudly in Apify cloud if SDK import breaks
         async with Actor:
             inp = await Actor.get_input() or {}
             results = await run_audit(inp)
-            await Actor.push_data(results)
-            Actor.log.info(f"Audited {len(results)} URLs.")
+            if results:
+                await Actor.push_data(results)
+            Actor.log.info(f"Audited and pushed {len(results)} URLs.")
     else:
         results = await run_audit({"urls": ["https://tablesnappro.xyz/", "https://example.com/"], "checkAiBots": True})
         print(f"LOCAL TEST OK | audited={len(results)}")
